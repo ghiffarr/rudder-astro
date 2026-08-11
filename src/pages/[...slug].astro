@@ -1,0 +1,23 @@
+---
+import WebflowPage from "../components/webflow/WebflowPage.astro";
+
+export function getStaticPaths() {
+	const pages = {
+		"401": "unauthorized",
+		"style-guide": "style-guide",
+	};
+
+	return Object.entries(pages).map(([slug, page]) => ({
+		params: { slug },
+		props: { page },
+	}));
+}
+
+interface Props {
+	page: string;
+}
+
+const { page } = Astro.props;
+---
+
+<WebflowPage page={page} />
