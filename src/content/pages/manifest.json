@@ -1,0 +1,29 @@
+{
+  "generatedFrom": "src/webflow-source/original-pages",
+  "pages": [
+    {
+      "page": "unauthorized",
+      "source": "401.html",
+      "sections": 0,
+      "fragments": 8
+    },
+    {
+      "page": "not-found",
+      "source": "404.html",
+      "sections": 0,
+      "fragments": 8
+    },
+    {
+      "page": "home",
+      "source": "index.html",
+      "sections": 8,
+      "fragments": 10
+    },
+    {
+      "page": "style-guide",
+      "source": "style-guide.html",
+      "sections": 1,
+      "fragments": 3
+    }
+  ]
+}

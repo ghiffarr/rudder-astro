@@ -1,0 +1,11 @@
+
+  <script>
+  // Code for Auto date change for footer copyright date
+document.addEventListener('DOMContentLoaded', function () {
+  const YEAR_SELECTOR = '[ws-data="copyright-date"]';
+  const yearSpan = document.querySelector(YEAR_SELECTOR);
+  if (!yearSpan) return;
+  const currentYear = new Date().getFullYear();
+  yearSpan.innerText = currentYear.toString();
+});
+</script>

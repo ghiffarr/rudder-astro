@@ -1,43 +1,82 @@
-# Astro Starter Kit: Minimal
+# Rudder Astro
 
-```sh
-npm create astro@latest -- --template minimal
-```
+Astro reconstruction of [rudder-industries.com](https://www.rudder-industries.com/),
+based on the asset-complete
+[`ghiffarr/Rudder-v0`](https://github.com/ghiffarr/Rudder-v0) Webflow export.
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+The source repository remains unchanged. This project separates preserved
+source, editable page sections, shared rendering logic, and production assets in
+the same style as the Max Space Astro project.
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
+## Project structure
 
 ```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+src/
+├── components/webflow/
+│   └── WebflowPage.astro          # shared fragment renderer and clean links
+├── content/pages/
+│   ├── home/                      # one numbered file per homepage section
+│   ├── style-guide/
+│   ├── unauthorized/
+│   └── not-found/
+├── pages/                         # Astro route entry points
+└── webflow-source/
+    └── original-pages/            # preserved monolithic import snapshot
+
+public/assets/webflow/
+├── fonts/
+├── images/
+├── media/
+├── scripts/
+└── styles/
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+The numbered files in `src/content/pages/<page>/` are the primary editable
+source. Their prefixes keep the original Webflow document order intact.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+The source export includes an alternate Rive-led homepage section. During
+organization, the editable homepage receives the production site's current
+visibility state: that experimental track is hidden and the customization
+section is shown. The preserved GitHub snapshot is never modified.
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Routes
 
-## 🧞 Commands
+- `/`
+- `/style-guide`
+- `/401`
+- `/404`
 
-All commands are run from the root of the project, from a terminal:
+## Development
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+```sh
+npm install
+npx astro dev --background
+```
 
-## 👀 Want to learn more?
+Manage the background server with:
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+```sh
+npx astro dev status
+npx astro dev logs
+npx astro dev stop
+```
+
+## Verification
+
+```sh
+npm run audit:assets
+npm run build
+```
+
+## Rebuilding section files
+
+To generate the editable section files from the preserved Webflow snapshot:
+
+```sh
+npm run organize:webflow
+```
+
+Passing `-- --force` replaces every editable section with the preserved source.
+Use it only when you intentionally want to discard section-level edits.
+
+The latest source-to-implementation comparison is recorded in `design-qa.md`.
