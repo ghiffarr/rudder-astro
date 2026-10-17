@@ -1,43 +1,38 @@
-# Astro Starter Kit: Minimal
+# Rudder Astro
+
+Astro repository associated with my Dorxata website reconstruction work.
+
+## Current repository status
+
+The current default branch contains the minimal Astro starter, including a placeholder homepage in `src/pages/index.astro`. The finished Rudder website reconstruction is not present in this branch. This repository should not yet be treated as the completed implementation.
+
+## Technologies
+
+Astro · Node.js · npm
+
+Requires Node.js 22.12.0 or later.
+
+## Development
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
+npx astro dev --background
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Use `npx astro dev status`, `npx astro dev logs`, and `npx astro dev stop` to manage the server.
 
-## 🚀 Project Structure
+## Build and preview
 
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run build
+npm run preview
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Repository structure
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `src/pages/index.astro` — current starter homepage
+- `public/` — static assets
+- `astro.config.mjs` — Astro configuration
+- `package.json` — dependencies and scripts
 
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+[See my other projects](https://github.com/ghiffarr)
